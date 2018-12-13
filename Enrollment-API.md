@@ -106,6 +106,29 @@ If there is a server error, IGWW platform will respond with an HTTP code of 500 
       "errors": [<list of server errors>]
     }
 
+## Cancel Enrollment
+The company can cancel any of its users at any given time by issuing a HTTP DELETE on the resource associated with the user to be terminated. This action will immediate cancel the user from IGWW’s system. Below is the format of the request:
+
+    DELETE https://api.identityguard.com/company/enrollments/<companyUserId>
+    X-API-KEY: <Company API Key (Provided by IGWW)>
+    Content-Type: application/vnd.identityguard.enrollment.v1+json
+
+### Cancel Enrollment Response
+#### Success
+IGWW platform will send an HTTP code of 202 and the content of the response will be in the following format:
+
+    202 Accepted
+    Content-Type: application/json
+
+#### Server Error
+If there is a server error, IGWW platform will respond with an HTTP code of 500 and the content of the response will be in the following format:
+
+    500 Server Error
+    Content-Type: application/json
+    {
+      "errors": [<list of server errors>]
+    }
+
 ## Enrollment Notification
 IGWW platform’s enrollment process involves many steps and integrations that can take some time based on the tool set configured for the partner and its associated offer. For that reason, the best mechanism to communicate the status of the enrollment is via webhook calls initiated from IGWW platform to the partner associated with the enrolling user.
 
