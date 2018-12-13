@@ -32,7 +32,7 @@ address | <ul><li>Street1 address is required</li><li>Street1 address must be at
 ssn | <ul><li>Social Security Number is required</li><li>Social Security Number must be 9 digits</li></ul>
 phoneNumber | <ul><li>Phone must be exactly 10 characters long</li></ul>
 birthDate | <ul><li>Birth Date is required</li><li>You must be at least 18 years old to enroll</li><li>Birth Date cannot be set in the future</li><li>Birth Date must be in the format yyyy-mm-dd</li></ul>
-billingInfo | <ul><li>billing info is required depending on the partner integration</li><li>token is required if billing info is required and is created with a billing wrapper</li></li>address is required if useHomeAddress is false (same validation as the higher-level address field)</li><li>useHomeAddress defaults to false</li></ul>
+billingInfo | <ul><li>billing info is required depending on the partner integration</li><li>token is required if billing info is required and is created with a billing wrapper</li><li>address is required if useHomeAddress is false (same validation as the higher-level address field)</li><li>useHomeAddress defaults to false</li></ul>
 emailAddress | <ul><li>Email address is required</li><li>Email address must be in the format xxx@xxx.xxx</li></ul>
 authorizations | <ul><li>It has to have at least one authorization</li><li>Authorization type is required. Acceptable values are DIGITAL_SIGNATURE, WET_SIGNATURE, BILLING</li><li>Accepted at is required</li><li>Accepted at is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatted timestamp</li></ul>
 
