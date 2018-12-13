@@ -21,6 +21,11 @@ Method | URL
 ------ | ---
 POST | https://api.identityguard.com/company/enrollments
 
+### Billing Wrappers
+In order to communicate with our billing vendor we have provided a few "wrappers" so that our partner's do not have to worry about implementing the connection themselves.
+
+# TODO: Add Billing Wrapper Documentation
+
 ### Fields
 
 Name | Validation
