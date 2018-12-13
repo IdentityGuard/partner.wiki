@@ -104,3 +104,65 @@ If there is a server error, IGWW platform will respond with an HTTP code of 500 
     {
       "errors": [<list of server errors>]
     }
+
+## Enrollment Notification
+IGWW platform’s enrollment process involves many steps and integrations that can take some time based on the tool set configured for the partner and its associated offer. For that reason, the best mechanism to communicate the status of the enrollment is via webhook calls initiated from IGWW platform to the partner associated with the enrolling user.
+
+The enrollment notification is composed of three types of notifications based on the following scenarios:
+* Successful enrollment
+* Failed enrollment
+* Cancelled enrollment
+
+For each one of these scenarios IGWW platform will call the partner with the provided partner’s authentication API key and post the data based on the scenario listed above.
+
+### Successful Enrollment Notification
+This notification is sent after a user is successfully enrolled into IGWW platform and is being monitored. Below is a sample notification:
+
+    POST /<partner webhook url>
+    Content-Type: application/vnd.identityguard.enrollment.v1+json
+    X-API-KEY: <partner api key>
+    {
+      "requestId": "<unique notification request id>",
+      "eventType": "enrollment.success",
+      "createdAt": <event created at timestamp>,
+      "payload": {
+        "companyUserId": "<partner provided user identifier>",
+        "createdAt": <user created at timestamp>
+      }
+    }
+
+### Failed Enrollment Notification
+This notification is sent when the system fails to enroll the user into IGWW platform. Below is a sample notification:
+
+    POST /<partner webhook url>
+    Content-Type: application/vnd.identityguard.enrollment.v1+json
+    X-API-KEY: <partner api key>
+    {
+      "requestId": "<unique notification request id>",
+      "eventType": "enrollment.failed",
+      "createdAt": <event created at timestamp>,
+      "payload": {
+        "companyUserId": "<partner provided user identifier>",
+        "errors": [{"<key>": "<message>"}, {"<key>": "<message>"}]
+      }
+    }
+
+### Cancelled Enrollment Notification
+This notification is sent when the enrollment is cancelled and the user no longer active on IGWW platform. Below is a sample notification:
+
+    POST /<partner webhook url>
+    Content-Type: application/vnd.identityguard.enrollment.v1+json
+    X-API-KEY: <partner api key>
+    {
+      "requestId": "<unique notification request id>",
+      "eventType": "enrollment.cancelled",
+      "createdAt": <event created at timestamp>,
+      "payload": {
+        "companyUserId": "<partner provided user identifier>",
+        "cancelledAt": <user cancelled at timestamp>,
+        "reason": "<cancellation reason>"
+      }
+    }
+
+### Responding to a webhook notification
+To acknowledge receipt of a webhook notification, the partner notification handler endpoint should return a 2xx HTTP status code. All response codes outside this range, will indicate that the notification was not received. If the notification was not successful for any reason, IGWW platform will retry sending the webhook with a backoff until the max retry is reached.
