@@ -120,6 +120,8 @@ IGWW platform will send an HTTP code of 202 and the content of the response will
     202 Accepted
     Content-Type: application/json
 
+**This does not mean that the user has completed termination. The IGWW platform will notify the partner when the user is fully terminated via webhook.**
+
 #### Server Error
 If there is a server error, IGWW platform will respond with an HTTP code of 500 and the content of the response will be in the following format:
 
