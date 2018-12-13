@@ -14,6 +14,9 @@ Below is a diagram that shows in high level the steps a partner will follow to e
 2. IGWW will validate the request and start the enrollment process
 3. After the process is completed, IGWW will notify the partner that the user is on-boarded
 
+And here is a lower-level process diagram:
+![Low-level Enrollment Flow](https://github.com/IdentityGuard/partner/blob/master/images/enrollment_process_flow.pdf)
+
 ## Enrollment Request
 The partner API based enrollment flow starts with the enrollment request. This step is an HTTP POST request with the user data issued by the partner to the provided IGWW enrollment API, below is the format of the request:
 
