@@ -43,7 +43,7 @@ In order to use our Enrollment API a number of requirements must be met to acces
 
 A complete description of the Enrollment API is available by following this link:
 
-...link here
+[Enrollment API](https://github.com/IdentityGuard/partner/wiki/Enrollment-API)
 
 # Billing Wrapper
 
@@ -53,7 +53,7 @@ This approach increases our security posture and allows us to avoid passing live
 
 For more information about the Identity Guard with Watson billing wrapper follow this link:
 
-..link here
+[Billing Wrapper](https://github.com/IdentityGuard/partner/wiki/...)
 
 # Contact us
 
