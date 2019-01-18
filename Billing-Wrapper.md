@@ -12,7 +12,32 @@ Run the "Intersections.Billing.Setup.msi" or "setup.exe" provided under the fold
 
 The following sample code shows how to use the library to tokenize a credit card using the .NET library.
 
-[sample code]
+```csharp
+using Intersectionc.Billing;
+using Intersections.Billing.Model;
+ 
+private async void method() 
+{
+  TokenRequest request = new TokenRequest(cardNumber, expirationYear, expirationMonth, cardCVV
+            , firstName, lastName, street1, city, state, postalCode, country);
+ 
+  BillingToken billingToken = new BillingToken();            
+  bool isPreProd = true;    // read from config file or as desired        
+ 
+  TokenResponse response = await billingToken.get(request, isPreProd);
+ 
+  string token = response.token;
+ 
+  if (response.errors != null)
+  {                
+    foreach (var error in response.errors)
+    {                    
+        // process errors as desired
+    }            
+  }
+ 
+}
+```
 
 # Test Application
 
@@ -22,3 +47,15 @@ Once the application is installed, run the "Intersections.Billing.Test.exe" appl
 # Troubleshooting
 
 The BillingToken.get() method returns an instance of the TokenResponse object. It contains the token and the list of errors (if any). If the call succeeded, the "token" will be populated with the token value. If the call fails for any reason, the response will contain the list of errors explaining the field names and error messages. The "token" will be null in the failure scenario.
+
+## Sample Error Response
+```javascript
+{
+"token":null,
+"errors":
+    [
+    { "field":"cardNumber","message":"Number is not a valid credit card number"},
+        { "field":"firstName","message":"First Name is required"}
+    ]
+}
+```
