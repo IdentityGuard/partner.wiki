@@ -31,7 +31,7 @@ The Enrollment API also provides a programmatic way for partners to receive info
 
 The following diagram provides what a generic enrollment scenario looks like.
 
-[INSERT IMAGE]
+![](https://github.com/IdentityGuard/partner/images/GenericIntegrationScenario.jpeg)
 
 # Setup
 
