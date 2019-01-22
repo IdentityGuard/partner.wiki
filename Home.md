@@ -53,7 +53,7 @@ This approach increases our security posture and allows us to avoid passing live
 
 For more information about the Identity Guard with Watson billing wrapper follow this link:
 
-[Billing Wrapper](https://github.com/IdentityGuard/partner/wiki/...)
+[Billing Wrapper](https://github.com/IdentityGuard/partner/wiki/Billing-Wrapper)
 
 # Contact us
 
