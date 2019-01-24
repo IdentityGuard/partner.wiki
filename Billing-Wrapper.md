@@ -47,12 +47,12 @@ Once the application is installed, run the "Intersections.Billing.Test.exe" appl
 
 # Troubleshooting
 
-The BillingToken.get() method returns an instance of the TokenResponse object. It contains the token and the list of errors (if any). If the call succeeded, the "token" will be populated with the token value. If the call fails for any reason, the response will contain the list of errors explaining the field names and error messages. The "token" will be null in the failure scenario.
+The BillingToken.get() method returns an instance of TokenResponse object. It contains billingInfo object and the list of error object. If the call succeeded, the "billingInfo" will be populated with the billingInfo value . If the call fails for any reason, the response will contain the list of errors explaining the field names and error messages. The "billingInfo" will be null in the failure scenario.
 
 ## Sample Error Response
 ```javascript
 {
-"token":null,
+"billingInfo":null,
 "errors":
     [
     { "field":"cardNumber","message":"Number is not a valid credit card number"},
