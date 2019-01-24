@@ -1,6 +1,6 @@
 # Identity Guard with Watson - Billing Wrapper
 
-This Microsoft .NET class library is developed to allow partners to tokenize a credit card and pass the token to Identity Guard via the enrollment API.  The library is a thin wrapper that abstracts and masks the billing vendor used by Identity Guard with Watson therefore removing the dependency between our partners and a specific billing vendor.
+This Microsoft .NET class library is developed to allow partners to tokenize a credit card and pass the token as part of the BillingInfo object to Identity Guard via the enrollment API.  The library is a thin wrapper that abstracts and masks the billing vendor used by Identity Guard with Watson therefore removing the dependency between our partners and a specific billing vendor.
 
 The library is lightweight and can be reference directly in any .NET application running version 4.5 or above.
 
@@ -58,5 +58,29 @@ The BillingToken.get() method returns an instance of TokenResponse object. It co
     { "field":"cardNumber","message":"Number is not a valid credit card number"},
         { "field":"firstName","message":"First Name is required"}
     ]
+}
+```
+## Sample Success Response
+```javascript
+{  
+   "billingInfo":{  
+      "token":"ECw34O4vhdUVhwkGoXV7JA",
+      "useHomeAddress":false,
+      "address":{  
+         "street1":"3901 Stonecroft Blvd",
+         "street2":null,
+         "city":"Chantilly",
+         "state":"VA",
+         "zip":"20151"
+      },
+      "creditCard":{  
+         "expirationMonth":"06",
+         "expirationYear":"2019",
+         "type":"mastercard",
+         "lastFour":"1111"
+      }
+   }
+},
+"errors": null
 }
 ```
