@@ -69,14 +69,20 @@ authorizations | <ul><li>It has to have at least one authorization</li><li>Autho
       "ssn": "<customer's 9 digit social security number>",
       "phoneNumber": "<customer's 10 digit phone number>",
       "birthDate": "<customer's date-of-birth yyyy-mm-dd>",
-      "billingInfo": {
-        "token": "<created from Billing Wrapper>",
-        "address": { (optional)
+      "billingInfo": {<billingInfo object is created from Billing Wrapper>
+        "token": "<hash code>",
+        "address": { 
           "street1": "<street one>",
           "street2": "<street two>",
           "city": "<city>",
           "state": "<state abbreviation>",
           "zip": "<zip 5 digit>"
+        },
+        "creditCard":{  
+          "expirationMonth": "<2 digit month>",
+          "expirationYear": "<4 digit year>",
+          "type": "<visa/mastercard,amex,discover>",
+          "lastFour": "<4 digits>"
         },
         "useHomeAddress": <boolean> (defaults to false)
       },
