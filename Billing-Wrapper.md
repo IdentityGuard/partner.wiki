@@ -26,7 +26,8 @@ private async void method()
  
   TokenResponse response = await billingToken.get(request, isPreProd);
  
-  string token = response.token;
+  BillingInfo billingInfo = response.billingInfo;
+  //use this billingInfo as desired
  
   if (response.errors != null)
   {                
