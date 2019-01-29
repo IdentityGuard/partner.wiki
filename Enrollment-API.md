@@ -93,6 +93,9 @@ authorizations | <ul><li>It has to have at least one authorization</li><li>Autho
       }]
     }
 
+### Sample Request
+[Sample for PrintScan](https://github.com/IdentityGuard/partner/blob/master/files/Sample_Enrollment_Request_Printscan.txt)
+
 ### Enrollment Response
 #### Success
 If the data is validated successfully, IGWW platform will send an HTTP code of 202 and the content of the response will be in the following format:
