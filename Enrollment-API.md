@@ -43,6 +43,7 @@ birthDate | <ul><li>Birth Date is optional</li><li>You must be at least 18 years
 billingInfo | <ul><li>billing info is required depending on the partner integration</li><li>token is required if billing info is required and is created with a billing wrapper</li><li>address is required if useHomeAddress is false (same validation as the higher-level address field)</li><li>useHomeAddress defaults to false</li> <li>creditCard information is required</li></ul>
 emailAddress | <ul><li>Email address is required</li><li>Email address must be in the format xxx@xxx.xxx</li></ul>
 authorizations | <ul><li>It has to have at least one authorization</li><li>Authorization type is required. Acceptable values are DIGITAL_SIGNATURE, WET_SIGNATURE, BILLING</li><li>Accepted at is required</li><li>Accepted at is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatted timestamp</li></ul>
+agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></ul>
 
 ### Example
     POST https://api.identityguard.com/company/enrollments
@@ -90,7 +91,8 @@ authorizations | <ul><li>It has to have at least one authorization</li><li>Autho
       "authorizations": [{
         "type": "<authorization type>",
         "acceptedAt": "<accepted at timestamp>"
-      }]
+      }],
+      "agentId": "<agent information, 128 char max>",
     }
 
 ### Sample Request
