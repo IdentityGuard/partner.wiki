@@ -45,6 +45,9 @@ private async void method()
 The library comes with a small desktop application that can be used to test the overall setup. To install the testing application, run "Intersections.Billing.Test.Setup.msi" under the folder "Intersections.Billing.Test.Setup\Release" and follow the installation instructions to modify the default install location (program files). 
 Once the application is installed, run the "Intersections.Billing.Test.exe" application which will open a form to provide test data and simulate different scenarios.
 
+# Test data
+https://docs.recurly.com/docs/test
+
 # Troubleshooting
 
 The BillingToken.get() method returns an instance of TokenResponse object. It contains billingInfo object and the list of error object. If the call succeeded, the "billingInfo" will be populated with the billingInfo value . If the call fails for any reason, the response will contain the list of errors explaining the field names and error messages. The "billingInfo" will be null in the failure scenario.
