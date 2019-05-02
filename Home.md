@@ -45,6 +45,18 @@ A complete description of the Enrollment API is available by following this link
 
 [Enrollment API](https://github.com/IdentityGuard/partner/wiki/Enrollment-API)
 
+# Security
+
+This section lists the layers of security implemented for the Partner API.
+
+1. TLSv1.2_2018
+1. GeoBlocking
+1. API Key
+1. Basic Authentication
+
+Please refer to the [API Primer](https://github.com/IdentityGuard/partner/wiki/API-Primer) to find out how to setup the
+API Key and Basic Authentication credentials.
+
 # Billing Wrapper
 
 The Enrollment API allows our partner to capture user’s credit card information on their web site, tokenize the card using Identity Guard with Watson’s billing vendor and pass the tokenized card to our system to activate the billing cycle.
