@@ -96,7 +96,7 @@ agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></u
     }
 
 ### Sample Request
-[Sample for PrintScan](https://github.com/IdentityGuard/partner/blob/master/files/Sample_Enrollment_Request_Printscan.txt)
+[Sample](https://github.com/IdentityGuard/partner/blob/master/files/Sample_Enrollment_Request.txt)
 
 ### Enrollment Response
 #### Success
