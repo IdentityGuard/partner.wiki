@@ -36,7 +36,7 @@ Name | Validation
 companyUserId | <ul><li>Cannot be null</li><li>Cannot exceed 40 characters</li><li>companyUserId is unique for a given partner’s active user in IGWW system</li></ul>
 offerCode | <ul><li>Cannot be null</li><li>Cannot exceed 36 characters</li></ul>
 name | <ul><li>First and last name are required</li><li>First name and last name must be between 2 and 40 characters</li><li>First name, last name and middle name may only contain letters, spaces, apostrophes, and hyphens</li><li>Middle name cannot be more than 40 characters</li><li>Suffix is optional and accepts the following values:<ul><li>Jr.</li><li>Sr.</li><li>II</li><li>III</li><li>IV</li><li>V</li></ul></li></ul>
-address | <ul><li>Street1 address is required</li><li>Street1 address must be at least 3 characters</li><li>Street1 and street2 address may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>Street1 and street2 address cannot be more than 40 characters</li><li>City is required</li><li>City must be at least 2 characters</li><li>City may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>City cannot be more than 40 characters</li><li>State/Province is required. This field accepts the state abbreviation</li><li>Invalid state or province</li><li>Zip/Postal code is required</li><li>Zip code must be 5 numbers (Country is US)</li><li>Postal code must be 6 characters (Country is CA)</li><li>Postal code can only contain letters and numbers (Country is CA)</li><li>Invalid country (Country can be only US and CA)</li></ul>
+address | <ul><li>Street1 address is required</li><li>Street1 address must be at least 3 characters</li><li>Street1 and street2 address may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>Street1 and street2 address cannot be more than 40 characters</li><li>City is required</li><li>City must be at least 2 characters</li><li>City may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>City cannot be more than 40 characters</li><li>State/Province is required. This field accepts the state abbreviation</li><li>Invalid state or province</li><li>Zip/Postal code is required</li><li>Zip code must be 5 numbers (Country is US)</li><li>Postal code must be 6 characters (Country is CA)</li><li>Postal code can only contain letters and numbers (Country is CA)</li><li>Invalid country (Acceptable values are US and CA)</li></ul>
 ssn | <ul><li>Social Security Number is optional</li><li>Social Security Number must be 9 digits</li></ul>
 phoneNumber | <ul><li>Phone must be exactly 10 characters long</li></ul>
 birthDate | <ul><li>Birth Date is optional</li><li>You must be at least 18 years old to enroll</li><li>Birth Date cannot be set in the future</li><li>Birth Date must be in the format yyyy-mm-dd</li></ul>
@@ -44,6 +44,7 @@ billingInfo | <ul><li>billing info is required depending on the partner integrat
 emailAddress | <ul><li>Email address is required</li><li>Email address must be in the format xxx@xxx.xxx</li></ul>
 authorizations | <ul><li>It has to have at least one authorization</li><li>Authorization type is required. Acceptable values are DIGITAL_SIGNATURE, WET_SIGNATURE, BILLING</li><li>Accepted at is required</li><li>Accepted at is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) formatted timestamp</li></ul>
 agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></ul>
+language | <ul><li>Language is optional (Required when country is CA)</li><li>Acceptable values are ENGLISH, FRENCH</li></ul>
 
 ### Example
     POST https://api.identityguard.com/company/enrollments
@@ -79,7 +80,7 @@ agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></u
           "city": "<city>",
           "state": "<state abbreviation>",
           "zip": "<zip 5 digit>"
-          "country": <country 2 digit>"
+          "country": <country>"
         },
         "creditCard":{  
           "expirationMonth": "<2 digit month>",
@@ -95,6 +96,7 @@ agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></u
         "acceptedAt": "<accepted at timestamp>"
       }],
       "agentId": "<agent information, 128 char max>",
+      "language": "<language>"
     }
 
 ### Sample Request
