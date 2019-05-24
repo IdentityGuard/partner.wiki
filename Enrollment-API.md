@@ -36,7 +36,7 @@ Name | Validation
 companyUserId | <ul><li>Cannot be null</li><li>Cannot exceed 40 characters</li><li>companyUserId is unique for a given partner’s active user in IGWW system</li></ul>
 offerCode | <ul><li>Cannot be null</li><li>Cannot exceed 36 characters</li></ul>
 name | <ul><li>First and last name are required</li><li>First name and last name must be between 2 and 40 characters</li><li>First name, last name and middle name may only contain letters, spaces, apostrophes, and hyphens</li><li>Middle name cannot be more than 40 characters</li><li>Suffix is optional and accepts the following values:<ul><li>Jr.</li><li>Sr.</li><li>II</li><li>III</li><li>IV</li><li>V</li></ul></li></ul>
-address | <ul><li>Street1 address is required</li><li>Street1 address must be at least 3 characters</li><li>Street1 and street2 address may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>Street1 and street2 address cannot be more than 40 characters</li><li>City is required</li><li>City must be at least 2 characters</li><li>City may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>City cannot be more than 40 characters</li><li>State is required. This field accepts the state abbreviation</li><li>Zip code is required</li><li>Zip code must be 5 numbers</li></ul>
+address | <ul><li>Street1 address is required</li><li>Street1 address must be at least 3 characters</li><li>Street1 and street2 address may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>Street1 and street2 address cannot be more than 40 characters</li><li>City is required</li><li>City must be at least 2 characters</li><li>City may only contain letters, numbers, spaces, periods, apostrophes, and hyphens</li><li>City cannot be more than 40 characters</li><li>State/Province is required. This field accepts the state abbreviation</li><li>Invalid state or province</li><li>Zip/Postal code is required</li><li>Zip code must be 5 numbers (Country is US)</li><li>Postal code must be 6 characters (Country is CA)</li><li>Postal code can only contain letters and numbers (Country is CA)</li><li>Invalid country (Country can be only US and CA)</li></ul>
 ssn | <ul><li>Social Security Number is optional</li><li>Social Security Number must be 9 digits</li></ul>
 phoneNumber | <ul><li>Phone must be exactly 10 characters long</li></ul>
 birthDate | <ul><li>Birth Date is optional</li><li>You must be at least 18 years old to enroll</li><li>Birth Date cannot be set in the future</li><li>Birth Date must be in the format yyyy-mm-dd</li></ul>
@@ -65,7 +65,8 @@ agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></u
         "street2": "<street two>",
         "city": "<city>",
         "state": "<state abbreviation>",
-        "zip": "<zip 5 digit>"
+        "zip": "<zip 5 digit>",
+        "country": <country 2 digit>"
       },
       "ssn": "<customer's 9 digit social security number>",
       "phoneNumber": "<customer's 10 digit phone number>",
@@ -78,6 +79,7 @@ agentId | <ul><li>Agent Id is optional</li><li>Maximum of 128 characters</li></u
           "city": "<city>",
           "state": "<state abbreviation>",
           "zip": "<zip 5 digit>"
+          "country": <country 2 digit>"
         },
         "creditCard":{  
           "expirationMonth": "<2 digit month>",
