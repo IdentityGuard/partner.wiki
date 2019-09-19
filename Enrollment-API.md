@@ -157,11 +157,16 @@ If there is a server error, IGWW platform will respond with an HTTP code of 500 
 ## Enrollment Notification
 IGWW platform’s enrollment process involves many steps and integrations that can take some time based on the tool set configured for the partner and its associated offer. For that reason, the best mechanism to communicate the status of the enrollment is via webhook calls initiated from IGWW platform to the partner associated with the enrolling user.
 
-The enrollment notification is composed of three types of notifications based on the following scenarios:
+The enrollment notification is composed of six types of notifications based on the following scenarios:
+* Enrollment created
+* Enrollment token created
 * Successful enrollment
+* Enrollment activated
 * Failed enrollment
 * Cancelled enrollment
 
+Partner can choose which notifications they want to receive. IGWW platform will configure accordingly.
+ 
 For each one of these scenarios IGWW platform will call the partner with the provided partner’s authentication API key and post the data based on the scenario listed above.
 
 ### Successful Enrollment Notification
